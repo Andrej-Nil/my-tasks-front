@@ -1,7 +1,8 @@
 .checkbox{
   display: flex;
   align-items: center;
-  justify-content: center;
+  //justify-content: center;
+  gap: 10px;
   cursor: pointer;
 }
 
@@ -12,9 +13,15 @@
 
 .checkbox__input:checked + .checkbox__fake{
   & .checkbox__icon{
-  display: block;
+    display: block;
+  }
 }
+
+.checkbox__text{
+  user-select: none;
 }
+
+
 .checkbox__fake{
   position: relative;
   display: block;

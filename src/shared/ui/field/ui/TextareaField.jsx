@@ -3,12 +3,15 @@ import './field.scss';
 const TextareaField = (props) => {
     const {
         label,
+        error,
         name = "",
-        onChange,
-        value,
-        placeholder = "",
-        autoComplete,
-        error
+        ...otherProps
+        // onChange,
+        // rows = 5,
+        // placeholder = "",
+        // autoComplete,
+        // value,
+
     } = props;
 
     return (
@@ -19,10 +22,12 @@ const TextareaField = (props) => {
                 className="field__input field__input--textarea"
                 name={name}
                 id={name}
-                onChange={onChange}
-                placeholder={placeholder}
-                autoComplete={autoComplete}
-                value={value}
+                {...otherProps}
+                // onChange={onChange}
+                // placeholder={placeholder}
+                // autoComplete={autoComplete}
+                // value={value}
+                // rows={rows}
             ></textarea>
 
         </div>

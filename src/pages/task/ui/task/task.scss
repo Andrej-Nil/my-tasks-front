@@ -21,6 +21,9 @@
 .task__title{
   font-family: var(--title-font);
   font-size: 2.4rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .task-info__icon{

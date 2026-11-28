@@ -3,12 +3,22 @@ import {useCreateTask} from "../model/useCreateTask";
 import {validationCreateTask} from "../model/validation";
 import {Form} from "@/shared/ui/form";
 import {Field, TextareaField} from "@/shared/ui/field";
+import {Checkbox} from "@/shared/ui/checkbox";
 
 
 const CreateTaskForm = () => {
     const [title, setTitle] = useState('');
     const [description, setDescription] = useState('');
+    const [isImportant, setIsImportant] = useState(false);
     const [errors, setErrors] = useState({});
+
+    const handleChange = () => {
+        if(isImportant){
+            setIsImportant(false);
+        }else{
+            setIsImportant(true);
+        }
+    }
 
     const createMutation = useCreateTask();
 
@@ -60,11 +70,18 @@ const CreateTaskForm = () => {
                     name="description"
                     label="Описание"
                     value={description}
+                    rows="5"
                     onChange={(e) => setDescription(e.target.value)}
                     placeholder="Описание"
                     error={errors?.description}
                     autoComplete="description"
+                />
 
+                <Checkbox
+                    name="is_important"
+                    text="Отметить как важная"
+                    isChecked={isImportant}
+                    onChange={handleChange}
                 />
             </Form>
     )
