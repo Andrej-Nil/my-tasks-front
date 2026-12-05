@@ -4,7 +4,6 @@ const Field = (props) => {
     const {
         ref,
         label,
-        isHideLabel,
         name,
         type = "text",
         error,

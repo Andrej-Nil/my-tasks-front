@@ -12,7 +12,7 @@ const CreateTaskModal = () => {
     if(!isOpen) return null;
 
     return (
-        <Modal onClose={close}>
+        <Modal onClose={close} containerSize="small">
             <CreateTaskForm />
         </Modal>
     )
